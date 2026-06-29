@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ortiz Lawn Care LLC | Premium Lawn Care in Cartersville, GA</title>
+  <meta name="description" content="Ortiz Lawn Care LLC provides lawn care, trimming, mulch, pine straw, bush and tree trimming, leaf removal, pressure washing, gutter cleaning, and outdoor cleanup in Cartersville, GA." />
+  <meta name="theme-color" content="#08110b" />
+
+  <style>
+    :root{
+      --black:#07110b;
+      --forest:#0d1b11;
+      --deep:#122417;
+      --moss:#1f3a25;
+      --cream:#f3efe2;
+      --white:#fffaf0;
+      --green:#7ad66d;
+      --green-deep:#2f8f43;
+      --lime:#c8f07a;
+      --gold:#d6a95c;
+      --clay:#b66c3f;
+      --muted:#a5af9c;
+      --dark-muted:#68745f;
+      --line:rgba(255,255,255,.14);
+      --dark-line:rgba(7,17,11,.12);
+      --shadow:0 35px 90px rgba(0,0,0,.36);
+      --radius:34px;
+      --ease:cubic-bezier(.19,1,.22,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:var(--black);
+      color:var(--cream);
+      overflow-x:hidden;
+    }
+
+    body::selection{background:var(--green);color:#07110b}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1240px, calc(100% - 44px));margin:auto}
+
+    .noise{
+      position:fixed;
+      inset:0;
+      z-index:999;
+      pointer-events:none;
+      opacity:.06;
+      mix-blend-mode:soft-light;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .cursor-glow{
+      position:fixed;
+      width:460px;
+      height:460px;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:1;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(circle,rgba(122,214,109,.15),transparent 65%);
+    }
+
+    .topbar{
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:100;
+      width:min(1240px, calc(100% - 34px));
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:22px;
+      padding:10px 10px 10px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(7,17,11,.68);
+      backdrop-filter:blur(24px);
+      box-shadow:0 22px 70px rgba(0,0,0,.28);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:13px;
+      min-width:max-content;
+    }
+
+    .brand-mark{
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:#07110b;
+      font-weight:950;
+      position:relative;
+      background:
+        radial-gradient(circle at 30% 20%,rgba(255,255,255,.85),transparent 34%),
+        conic-gradient(from 210deg,var(--green),var(--gold),var(--green));
+      box-shadow:0 12px 34px rgba(122,214,109,.18), inset 0 0 0 1px rgba(255,255,255,.34);
+    }
+
+    .brand-mark::before{
+      content:"";
+      position:absolute;
+      width:21px;
+      height:27px;
+      border-radius:100% 0 100% 0;
+      background:rgba(7,17,11,.72);
+      transform:rotate(45deg);
+    }
+
+    .brand-text strong{
+      display:block;
+      font-size:.9rem;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+      line-height:1.08;
+    }
+
+    .brand-text span{
+      display:block;
+      color:rgba(243,239,226,.58);
+      font-size:.72rem;
+      margin-top:3px;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+    }
+
+    nav{
+      justify-self:center;
+      display:flex;
+      gap:30px;
+      color:rgba(243,239,226,.73);
+      font-size:.9rem;
+      align-items:center;
+    }
+
+    nav a{
+      position:relative;
+      padding:8px 0;
+    }
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      height:1px;
+      width:0;
+      background:linear-gradient(90deg,var(--green),var(--gold));
+      transition:.35s var(--ease);
+    }
+
+    nav a:hover{color:#fff}
+    nav a:hover::after{width:100%}
+
+    .nav-actions{display:flex;gap:10px;align-items:center}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 20px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:900;
+      letter-spacing:-.01em;
+      transition:.28s var(--ease);
+      white-space:nowrap;
+    }
+
+    .btn:hover{transform:translateY(-3px)}
+    .btn.green{
+      background:linear-gradient(135deg,#d8ffb2,#7ad66d);
+      color:#07110b;
+      box-shadow:0 16px 38px rgba(122,214,109,.18);
+    }
+
+    .btn.gold{
+      background:linear-gradient(135deg,#f3d18c,#d6a95c);
+      color:#17110b;
+      box-shadow:0 16px 38px rgba(214,169,92,.2);
+    }
+
+    .btn.ghost{
+      border-color:rgba(255,255,255,.16);
+      background:rgba(255,255,255,.05);
+      color:var(--cream);
+    }
+
+    .hero{
+      min-height:112vh;
+      display:grid;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:
+        radial-gradient(circle at 72% 32%,rgba(122,214,109,.16),transparent 24%),
+        radial-gradient(circle at 15% 82%,rgba(214,169,92,.16),transparent 30%),
+        linear-gradient(135deg,#07110b 0%,#122417 50%,#050a06 100%);
+    }
+
+    .hero-grid-lines{
+      position:absolute;
+      inset:0;
+      z-index:-4;
+      opacity:.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent);
+    }
+
+    .hero-rings{
+      position:absolute;
+      right:-210px;
+      top:90px;
+      width:790px;
+      height:790px;
+      z-index:-2;
+      border-radius:50%;
+      background:
+        radial-gradient(circle,transparent 0 27%,rgba(122,214,109,.08) 27.3% 28%,transparent 28.4% 45%,rgba(214,169,92,.08) 45.4% 46.2%,transparent 46.6%),
+        conic-gradient(from 180deg,rgba(122,214,109,.22),rgba(214,169,92,.14),rgba(122,214,109,.22));
+      animation:slowRotate 28s linear infinite;
+    }
+
+    .hero-landscape{
+      position:absolute;
+      right:4vw;
+      bottom:80px;
+      width:min(44vw,590px);
+      aspect-ratio:1.22/1;
+      z-index:-1;
+      opacity:.95;
+    }
+
+    .lawn-panel{
+      position:absolute;
+      inset:20% 5% 10% 5%;
+      border-radius:40px;
+      background:
+        linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),
+        linear-gradient(135deg,#183520,#081109);
+      border:1px solid rgba(255,255,255,.17);
+      box-shadow:var(--shadow), inset 0 0 90px rgba(122,214,109,.08);
+      overflow:hidden;
+    }
+
+    .lawn-panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        repeating-linear-gradient(105deg,rgba(122,214,109,.18) 0 12px,rgba(255,255,255,.03) 12px 24px);
+      opacity:.55;
+    }
+
+    .mower-lines{
+      position:absolute;
+      left:10%;
+      right:10%;
+      bottom:9%;
+      height:48%;
+      border-radius:32px;
+      background:
+        repeating-linear-gradient(90deg,rgba(122,214,109,.24) 0 18px,rgba(122,214,109,.07) 18px 36px),
+        linear-gradient(135deg,#1c4825,#0b170d);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 25px 70px rgba(0,0,0,.28);
+      transform:perspective(700px) rotateX(18deg);
+    }
+
+    .leaf-card{
+      position:absolute;
+      right:1%;
+      top:0;
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      background:rgba(7,17,11,.78);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(14px);
+      display:grid;
+      place-items:center;
+      box-shadow:0 25px 70px rgba(0,0,0,.3);
+    }
+
+    .leaf-card::before{
+      content:"";
+      width:92px;
+      height:120px;
+      border-radius:100% 0 100% 0;
+      background:linear-gradient(135deg,var(--lime),var(--green-deep));
+      transform:rotate(45deg);
+      box-shadow:0 0 40px rgba(122,214,109,.25);
+    }
+
+    .stone-path{
+      position:absolute;
+      left:3%;
+      top:8%;
+      width:58%;
+      height:86px;
+      border-radius:999px;
+      background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.14);
+      transform:rotate(-8deg);
+      overflow:hidden;
+    }
+
+    .stone-path::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.16) 26px 29px);
+      opacity:.5;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:70px;
+      align-items:end;
+      padding:160px 0 120px;
+      position:relative;
+      z-index:2;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:11px;
+      padding:10px 15px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.055);
+      color:rgba(243,239,226,.8);
+      text-transform:uppercase;
+      letter-spacing:.13em;
+      font-weight:950;
+      font-size:.76rem;
+    }
+
+    .live-dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 24px var(--green);
+    }
+
+    h1{
+      margin:26px 0 24px;
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(4.05rem, 8.9vw, 10.4rem);
+      line-height:.78;
+      letter-spacing:-.09em;
+      max-width:980px;
+      text-wrap:balance;
+    }
+
+    .green-text{
+      color:transparent;
+      background:linear-gradient(135deg,#f4ffd9 8%,#7ad66d 42%,#2f8f43 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+    }
+
+    .hero-copy{
+      max-width:690px;
+      color:rgba(243,239,226,.73);
+      line-height:1.78;
+      font-size:clamp(1.06rem,1.5vw,1.28rem);
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:13px;
+      margin-top:34px;
+    }
+
+    .hero-panel{
+      border:1px solid rgba(255,255,255,.16);
+      background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+      backdrop-filter:blur(24px);
+      border-radius:36px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      transform:translateY(36px);
+    }
+
+    .panel-top{
+      min-height:290px;
+      border-radius:26px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 56%,rgba(122,214,109,.22),transparent 32%),
+        linear-gradient(135deg,#122417,#060a07);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .panel-top::before{
+      content:"";
+      position:absolute;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      background:
+        radial-gradient(circle,transparent 0 32%,rgba(255,255,255,.12) 33% 34%,transparent 35%),
+        conic-gradient(from 180deg,var(--green),var(--lime),var(--gold),transparent 72%);
+      animation:spin 18s linear infinite;
+    }
+
+    .panel-top::after{
+      content:"LAWN READY";
+      position:absolute;
+      right:15px;
+      top:14px;
+      padding:8px 10px;
+      border-radius:999px;
+      color:rgba(243,239,226,.76);
+      font-size:.68rem;
+      letter-spacing:.18em;
+      font-weight:950;
+      background:rgba(0,0,0,.34);
+      backdrop-filter:blur(10px);
+    }
+
+    .panel-center{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      text-align:center;
+    }
+
+    .panel-center strong{
+      display:block;
+      font-family:Georgia,serif;
+      font-size:4.6rem;
+      letter-spacing:-.08em;
+      line-height:.9;
+    }
+
+    .panel-center span{
+      color:rgba(243,239,226,.62);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:.74rem;
+      font-weight:950;
+    }
+
+    .panel-details{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .detail{
+      padding:16px;
+      border-radius:20px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .detail b{display:block;margin-bottom:5px;font-size:.9rem}
+    .detail span{
+      color:rgba(243,239,226,.6);
+      font-size:.82rem;
+      line-height:1.42;
+    }
+
+    .marquee{
+      overflow:hidden;
+      border-block:1px solid rgba(255,255,255,.11);
+      background:#0c1710;
+      white-space:nowrap;
+      color:rgba(243,239,226,.72);
+    }
+
+    .marquee-track{
+      display:flex;
+      width:max-content;
+      animation:marquee 32s linear infinite;
+    }
+
+    .marquee span{
+      display:inline-flex;
+      gap:14px;
+      align-items:center;
+      padding:18px 23px;
+      text-transform:uppercase;
+      font-size:.77rem;
+      letter-spacing:.18em;
+      font-weight:950;
+    }
+
+    .marquee i{
+      width:7px;height:7px;border-radius:50%;display:inline-block;
+      background:linear-gradient(135deg,var(--green),var(--gold));
+    }
+
+    section{
+      padding:120px 0;
+      position:relative;
+      background:var(--cream);
+      color:var(--forest);
+    }
+
+    .dark-section{background:var(--black);color:var(--cream)}
+
+    .section-head{
+      display:grid;
+      grid-template-columns:1.06fr .74fr;
+      gap:48px;
+      align-items:end;
+      margin-bottom:50px;
+    }
+
+    .kicker{
+      color:var(--green-deep);
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:.76rem;
+      font-weight:950;
+      margin-bottom:14px;
+    }
+
+    .dark-section .kicker{color:var(--gold)}
+
+    h2{
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(2.7rem,5.8vw,6.5rem);
+      line-height:.86;
+      letter-spacing:-.075em;
+      margin:0;
+      text-wrap:balance;
+    }
+
+    .lead{
+      margin:0;
+      color:var(--dark-muted);
+      line-height:1.82;
+      font-size:1.05rem;
+    }
+
+    .dark-section .lead{color:rgba(243,239,226,.66)}
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:1fr 1.05fr;
+      gap:28px;
+      align-items:stretch;
+    }
+
+    .story-copy{
+      border-radius:var(--radius);
+      background:var(--white);
+      border:1px solid var(--dark-line);
+      padding:38px;
+      min-height:620px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 28px 70px rgba(18,36,23,.08);
+    }
+
+    .story-copy p{
+      color:var(--dark-muted);
+      line-height:1.86;
+      font-size:1.06rem;
+      max-width:560px;
+    }
+
+    .signature{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:30px;
+    }
+
+    .signature-card{
+      padding:22px;
+      border-radius:24px;
+      background:#e9efe0;
+      border:1px solid rgba(7,17,11,.07);
+      transition:.35s var(--ease);
+    }
+
+    .signature-card:hover{
+      transform:translateY(-6px);
+      background:#e0ecd6;
+    }
+
+    .signature-card span{
+      display:block;
+      font-size:2rem;
+      margin-bottom:12px;
+    }
+
+    .signature-card h3{
+      margin:0 0 8px;
+      font-size:1.06rem;
+      letter-spacing:-.02em;
+    }
+
+    .signature-card small{
+      color:var(--dark-muted);
+      line-height:1.55;
+      display:block;
+    }
+
+    .visual-yard{
+      min-height:620px;
+      border-radius:var(--radius);
+      overflow:hidden;
+      position:relative;
+      background:
+        radial-gradient(circle at 70% 22%,rgba(122,214,109,.22),transparent 28%),
+        radial-gradient(circle at 18% 82%,rgba(214,169,92,.18),transparent 34%),
+        linear-gradient(135deg,#122417,#07110b);
+      border:1px solid rgba(7,17,11,.1);
+      box-shadow:0 28px 70px rgba(18,36,23,.17);
+    }
+
+    .visual-yard::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.11) 1px, transparent 1px);
+      background-size:44px 44px;
+    }
+
+    .yard-lines{
+      position:absolute;
+      left:7%;
+      right:7%;
+      bottom:10%;
+      height:50%;
+      border-radius:36px;
+      background:
+        repeating-linear-gradient(90deg,rgba(122,214,109,.26) 0 24px,rgba(122,214,109,.08) 24px 48px),
+        linear-gradient(135deg,#1e4a27,#0b170d);
+      border:1px solid rgba(255,255,255,.14);
+      transform:perspective(700px) rotateX(18deg);
+      box-shadow:var(--shadow);
+    }
+
+    .mulch-bed{
+      position:absolute;
+      left:8%;
+      top:14%;
+      width:58%;
+      height:100px;
+      border-radius:999px;
+      background:
+        radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 16%),
+        linear-gradient(135deg,#7a3d22,#b66c3f);
+      border:1px solid rgba(255,255,255,.14);
+      transform:rotate(-8deg);
+      overflow:hidden;
+    }
+
+    .shrub{
+      position:absolute;
+      right:10%;
+      top:12%;
+      width:190px;
+      height:190px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 32% 28%,#c8f07a,transparent 18%),
+        radial-gradient(circle at 62% 42%,#7ad66d,transparent 22%),
+        radial-gradient(circle at 42% 68%,#2f8f43,transparent 24%),
+        #214a29;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 25px 70px rgba(0,0,0,.28);
+    }
+
+    .float-label{
+      position:absolute;
+      z-index:2;
+      left:24px;
+      bottom:24px;
+      padding:12px 14px;
+      border-radius:999px;
+      background:rgba(7,17,11,.66);
+      border:1px solid rgba(255,255,255,.15);
+      backdrop-filter:blur(12px);
+      color:var(--cream);
+      font-size:.8rem;
+      font-weight:900;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:28px;
+    }
+
+    .stat{
+      padding:26px;
+      border-radius:28px;
+      background:#fff;
+      border:1px solid rgba(7,17,11,.1);
+    }
+
+    .stat b{
+      display:block;
+      font-family:Georgia,serif;
+      font-size:2.65rem;
+      line-height:1;
+      letter-spacing:-.06em;
+    }
+
+    .stat span{
+      display:block;
+      color:var(--dark-muted);
+      font-size:.9rem;
+      line-height:1.45;
+      margin-top:8px;
+    }
+
+    .services{
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 80% 12%,rgba(122,214,109,.18),transparent 30%),
+        radial-gradient(circle at 8% 82%,rgba(214,169,92,.15),transparent 34%),
+        var(--black);
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+
+    .service-card{
+      min-height:430px;
+      border-radius:34px;
+      border:1px solid rgba(255,255,255,.13);
+      background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.04));
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
+      position:relative;
+      transition:.35s var(--ease);
+    }
+
+    .service-card:hover{
+      transform:translateY(-9px);
+      box-shadow:0 30px 80px rgba(0,0,0,.28);
+    }
+
+    .service-card::before{
+      content:"";
+      position:absolute;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      right:-150px;
+      top:-150px;
+      background:radial-gradient(circle,rgba(122,214,109,.2),transparent 64%);
+    }
+
+    .service-card.goldy::before{
+      background:radial-gradient(circle,rgba(214,169,92,.22),transparent 64%);
+    }
+
+    .service-icon{
+      width:72px;
+      height:72px;
+      border-radius:22px;
+      display:grid;
+      place-items:center;
+      font-size:2rem;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .service-card h3{
+      margin:34px 0 14px;
+      font-family:Georgia,serif;
+      font-size:2.45rem;
+      line-height:.95;
+      letter-spacing:-.06em;
+    }
+
+    .service-card p{
+      color:rgba(243,239,226,.66);
+      line-height:1.7;
+      margin:0;
+    }
+
+    .service-card ul{
+      list-style:none;
+      padding:0;
+      margin:28px 0 0;
+      display:grid;
+      gap:10px;
+      color:rgba(243,239,226,.7);
+      font-size:.95rem;
+    }
+
+    .service-card li{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .service-card li::before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--green);
+      flex:0 0 auto;
+    }
+
+    .service-card.goldy li::before{background:var(--gold)}
+
+    .transformation{
+      background:var(--cream);
+      overflow:hidden;
+    }
+
+    .transform-shell{
+      border-radius:44px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      background:#0e1c12;
+      color:var(--cream);
+      box-shadow:var(--shadow);
+      min-height:650px;
+    }
+
+    .transform-visual{
+      position:relative;
+      background:
+        radial-gradient(circle at 52% 46%,rgba(122,214,109,.24),transparent 30%),
+        linear-gradient(135deg,#122417,#050a06);
+      overflow:hidden;
+    }
+
+    .transform-visual::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.2;
+      background-image:
+        linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+      background-size:44px 44px;
+    }
+
+    .transform-visual::after{
+      content:"CLEAN";
+      position:absolute;
+      left:28px;
+      bottom:28px;
+      font-family:Georgia,serif;
+      font-size:7rem;
+      line-height:.8;
+      letter-spacing:-.1em;
+      color:rgba(255,255,255,.82);
+    }
+
+    .before-after{
+      position:absolute;
+      left:12%;
+      right:12%;
+      top:18%;
+      bottom:24%;
+      border-radius:36px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .before-after::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg,
+          repeating-linear-gradient(90deg,#284f2d 0 18px,#18351e 18px 36px) 0 0/50% 100% no-repeat,
+          repeating-linear-gradient(90deg,#7ad66d 0 18px,#4bae58 18px 36px) 100% 0/50% 100% no-repeat);
+    }
+
+    .divider{
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:50%;
+      width:3px;
+      background:#fff;
+      box-shadow:0 0 28px rgba(255,255,255,.6);
+    }
+
+    .transform-copy{
+      padding:46px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      background:
+        radial-gradient(circle at 88% 14%,rgba(214,169,92,.22),transparent 30%),
+        radial-gradient(circle at 0% 90%,rgba(122,214,109,.18),transparent 32%),
+        #0e1c12;
+    }
+
+    .transform-copy p{
+      color:rgba(243,239,226,.68);
+      line-height:1.78;
+      font-size:1.08rem;
+      max-width:620px;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:34px;
+    }
+
+    .step{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:20px;
+    }
+
+    .step b{
+      display:block;
+      color:var(--gold);
+      font-family:Georgia,serif;
+      font-size:2.3rem;
+      line-height:1;
+      margin-bottom:10px;
+    }
+
+    .step span{
+      color:rgba(243,239,226,.66);
+      line-height:1.5;
+      font-size:.93rem;
+    }
+
+    .reviews{
+      background:#0c1710;
+    }
+
+    .review-wall{
+      display:grid;
+      grid-template-columns:1.1fr .9fr .9fr;
+      gap:16px;
+    }
+
+    .review-card{
+      min-height:340px;
+      border-radius:34px;
+      padding:28px;
+      border:1px solid rgba(255,255,255,.13);
+      background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.045));
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      transition:.35s var(--ease);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .review-card::before{
+      content:"";
+      position:absolute;
+      width:260px;height:260px;border-radius:50%;
+      right:-110px;top:-110px;
+      background:radial-gradient(circle,rgba(122,214,109,.16),transparent 66%);
+    }
+
+    .review-card.featured::before{
+      background:radial-gradient(circle,rgba(214,169,92,.2),transparent 66%);
+    }
+
+    .review-card:hover{transform:translateY(-7px)}
+    .review-card.featured{min-height:430px}
+
+    .stars{color:#ffc067;letter-spacing:3px}
+
+    .review-card p{
+      color:rgba(243,239,226,.74);
+      line-height:1.75;
+      margin:24px 0;
+      font-size:1.04rem;
+      position:relative;
+      z-index:1;
+    }
+
+    .review-card b{
+      color:var(--cream);
+      position:relative;
+      z-index:1;
+    }
+
+    .visit{
+      background:linear-gradient(180deg,var(--cream),#e4ead9);
+    }
+
+    .visit-shell{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .call-card{
+      min-height:650px;
+      border-radius:44px;
+      padding:40px;
+      color:var(--cream);
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:var(--shadow);
+      background:
+        radial-gradient(circle at 78% 18%,rgba(122,214,109,.2),transparent 30%),
+        radial-gradient(circle at 10% 88%,rgba(214,169,92,.18),transparent 34%),
+        #0e1c12;
+    }
+
+    .call-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.14;
+      background-image:
+        linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+      background-size:44px 44px;
+    }
+
+    .call-card > *{position:relative;z-index:2}
+
+    .call-card p{
+      color:rgba(243,239,226,.68);
+      line-height:1.75;
+      max-width:560px;
+      font-size:1.06rem;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:34px;
+    }
+
+    .contact-box{
+      border:1px solid rgba(255,255,255,.13);
+      background:rgba(255,255,255,.07);
+      backdrop-filter:blur(12px);
+      border-radius:24px;
+      padding:20px;
+    }
+
+    .contact-box b{display:block;margin-bottom:7px}
+    .contact-box span{
+      display:block;
+      color:rgba(243,239,226,.62);
+      line-height:1.45;
+      font-size:.93rem;
+    }
+
+    .hours-card{
+      border-radius:44px;
+      padding:34px;
+      background:#fff;
+      border:1px solid rgba(7,17,11,.1);
+      color:var(--forest);
+      box-shadow:0 30px 70px rgba(18,36,23,.08);
+    }
+
+    .hours-card h3{
+      font-family:Georgia,serif;
+      font-size:3rem;
+      line-height:.95;
+      letter-spacing:-.06em;
+      margin:0 0 24px;
+    }
+
+    .hour-row{
+      display:flex;
+      justify-content:space-between;
+      gap:22px;
+      padding:17px 0;
+      border-bottom:1px solid rgba(7,17,11,.1);
+      color:var(--dark-muted);
+    }
+
+    .hour-row b{color:var(--forest)}
+
+    .map-abstract{
+      margin-top:16px;
+      border-radius:30px;
+      min-height:230px;
+      background:
+        radial-gradient(circle at 55% 50%,rgba(122,214,109,.24),transparent 26%),
+        linear-gradient(135deg,#122417,#050a06);
+      color:var(--cream);
+      display:flex;
+      align-items:end;
+      padding:20px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .map-abstract::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size:34px 34px;
+      transform:rotate(-8deg) scale(1.2);
+    }
+
+    .map-abstract div{
+      width:100%;
+      padding:16px;
+      border-radius:20px;
+      background:rgba(7,17,11,.66);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(12px);
+      position:relative;
+      z-index:2;
+    }
+
+    .footer{
+      padding:46px 0;
+      background:#07110b;
+      color:rgba(243,239,226,.58);
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .footer strong{
+      color:var(--cream);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.86rem;
+    }
+
+    .mobile-cta{
+      display:none;
+      position:fixed;
+      left:14px;
+      right:14px;
+      bottom:14px;
+      z-index:200;
+      gap:10px;
+    }
+
+    .mobile-cta a{flex:1}
+
+    .reveal{
+      opacity:0;
+      transform:translateY(34px);
+      transition:opacity .8s var(--ease), transform .8s var(--ease);
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+    @keyframes slowRotate{to{transform:rotate(360deg)}}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    @media(max-width:1040px){
+      nav{display:none}
+      .topbar{grid-template-columns:auto auto;justify-content:space-between}
+      .hero-grid,.story-grid,.section-head,.transform-shell,.visit-shell{grid-template-columns:1fr}
+      .hero-landscape{opacity:.24;right:-20%;width:680px}
+      .hero-panel{max-width:560px;transform:none}
+      .services-grid,.review-wall{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .transform-visual{min-height:420px}
+    }
+
+    @media(max-width:680px){
+      .container{width:min(100% - 28px,1240px)}
+      .topbar{top:10px;border-radius:24px}
+      .brand-text span{display:none}
+      .nav-actions .ghost{display:none}
+      .hero{min-height:auto}
+      .hero-grid{padding:128px 0 80px;gap:34px}
+      .hero-landscape{display:none}
+      h1{font-size:4rem}
+      h2{font-size:3.24rem}
+      section{padding:84px 0}
+      .hero-actions .btn{width:100%}
+      .panel-details,.signature,.stats,.steps,.contact-grid{grid-template-columns:1fr}
+      .story-copy,.transform-copy,.call-card,.hours-card{padding:26px}
+      .transform-visual::after{font-size:4.8rem}
+      .shrub{right:50%;transform:translateX(50%);top:7%}
+      .mobile-cta{display:flex}
+      .footer{padding-bottom:92px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="Ortiz Lawn Care LLC home">
+      <div class="brand-mark">O</div>
+      <div class="brand-text">
+        <strong>Ortiz Lawn Care LLC</strong>
+        <span>Cartersville, Georgia</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <a href="#story">Why Ortiz</a>
+      <a href="#services">Services</a>
+      <a href="#transform">Results</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn ghost" href="tel:+16789562232">Call</a>
+      <a class="btn green" href="#visit">Request Service</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-rings"></div>
+
+      <div class="hero-landscape" aria-hidden="true">
+        <div class="stone-path"></div>
+        <div class="leaf-card"></div>
+        <div class="lawn-panel"></div>
+        <div class="mower-lines"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow reveal"><span class="live-dot"></span> Lawn Care • Landscaping • Outdoor Cleanup</div>
+          <h1 class="reveal">Your yard, <span class="green-text">handled beautifully.</span></h1>
+          <p class="hero-copy reveal">
+            Ortiz Lawn Care LLC helps Cartersville homes and businesses look sharp with reliable lawn maintenance,
+            trimming, mulch, pine straw, leaf removal, pressure washing, gutter cleaning, and outdoor cleanup.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn green" href="tel:+16789562232">Call (678) 956-2232</a>
+            <a class="btn gold" href="#services">Explore Services</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=21+Riverside+Ct+SE+Cartersville+GA+30120" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Lawn care rating card">
+          <div class="panel-top">
+            <div class="panel-center">
+              <div>
+                <strong>4.5</strong>
+                <span>Google rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-details">
+            <div class="detail">
+              <b>32 Reviews</b>
+              <span>Known for reliable, professional work.</span>
+            </div>
+            <div class="detail">
+              <b>Local Service</b>
+              <span>Based in Cartersville, Georgia.</span>
+            </div>
+            <div class="detail">
+              <b>Responsive</b>
+              <span>Customers mention on-time service.</span>
+            </div>
+            <div class="detail">
+              <b>Fair Pricing</b>
+              <span>Reasonable rates and strong results.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i></i> Lawn Maintenance</span>
+        <span><i></i> Mulch</span>
+        <span><i></i> Pine Straw</span>
+        <span><i></i> Trimming</span>
+        <span><i></i> Leaf Removal</span>
+        <span><i></i> Outdoor Cleaning</span>
+        <span><i></i> Lawn Maintenance</span>
+        <span><i></i> Mulch</span>
+        <span><i></i> Pine Straw</span>
+        <span><i></i> Trimming</span>
+        <span><i></i> Leaf Removal</span>
+        <span><i></i> Outdoor Cleaning</span>
+      </div>
+    </div>
+
+    <section id="story">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Not Just Mowing</div>
+            <h2>Outdoor care that makes the whole property feel better.</h2>
+          </div>
+          <p class="lead">
+            A lawn care website should not feel cheap. It should make the yard look valuable,
+            the service feel trustworthy, and the call feel easy.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-copy reveal">
+            <div>
+              <p>
+                Ortiz Lawn Care LLC is positioned as a polished local outdoor care company:
+                dependable, detail-oriented, and practical. The look is clean and upscale,
+                but still warm enough to feel local and approachable.
+              </p>
+
+              <div class="signature">
+                <div class="signature-card">
+                  <span>🌱</span>
+                  <h3>Lawn Maintenance</h3>
+                  <small>Routine mowing, edging, trimming, and reliable weekly care.</small>
+                </div>
+                <div class="signature-card">
+                  <span>🌿</span>
+                  <h3>Mulch & Pine Straw</h3>
+                  <small>Fresh beds, clean borders, and better curb appeal.</small>
+                </div>
+                <div class="signature-card">
+                  <span>✂️</span>
+                  <h3>Bush & Tree Trimming</h3>
+                  <small>Keep shrubs, hedges, and small trees shaped and controlled.</small>
+                </div>
+                <div class="signature-card">
+                  <span>🍂</span>
+                  <h3>Outdoor Cleanup</h3>
+                  <small>Leaf removal, general cleanup, pressure washing, and gutters.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><b>4.5</b><span>Google rating</span></div>
+              <div class="stat"><b>32</b><span>Local reviews</span></div>
+              <div class="stat"><b>21</b><span>Riverside Ct SE</span></div>
+              <div class="stat"><b>678</b><span>956-2232</span></div>
+            </div>
+          </div>
+
+          <div class="visual-yard reveal" aria-label="Custom lawn care visual">
+            <div class="mulch-bed"></div>
+            <div class="shrub"></div>
+            <div class="yard-lines"></div>
+            <span class="float-label">Designed for beautiful outdoor spaces</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Services</div>
+            <h2>Everything your yard needs to look maintained.</h2>
+          </div>
+          <p class="lead">
+            From simple weekly lawn care to seasonal cleanups, Ortiz helps properties look cleaner,
+            sharper, and easier to enjoy.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon">🌱</div>
+              <h3>Lawn Care</h3>
+              <p>Regular lawn maintenance for homeowners and businesses that want a clean, consistent look.</p>
+            </div>
+            <ul>
+              <li>Mowing</li>
+              <li>Edging</li>
+              <li>Trimming</li>
+              <li>Routine maintenance</li>
+            </ul>
+          </article>
+
+          <article class="service-card goldy reveal">
+            <div>
+              <div class="service-icon">🌿</div>
+              <h3>Landscape Beds</h3>
+              <p>Refresh the property with clean beds, mulch, pine straw, and carefully shaped greenery.</p>
+            </div>
+            <ul>
+              <li>Mulch installation</li>
+              <li>Pine straw</li>
+              <li>Bush trimming</li>
+              <li>Tree trimming</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon">🍂</div>
+              <h3>Cleanups</h3>
+              <p>Clear leaves, debris, gutters, and exterior buildup so the property feels cared for again.</p>
+            </div>
+            <ul>
+              <li>Leaf removal</li>
+              <li>General outdoor cleaning</li>
+              <li>Pressure washing</li>
+              <li>Gutter cleaning</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="transformation" id="transform">
+      <div class="container">
+        <div class="transform-shell reveal">
+          <div class="transform-visual">
+            <div class="before-after">
+              <div class="divider"></div>
+            </div>
+          </div>
+
+          <div class="transform-copy">
+            <div>
+              <div class="kicker">Property Transformation</div>
+              <h2>From overgrown to under control.</h2>
+              <p>
+                The strongest lawn care pitch is visual: a yard that feels neglected can look fresh again
+                with the right crew, the right tools, and a consistent maintenance plan.
+              </p>
+
+              <div class="steps">
+                <div class="step">
+                  <b>01</b>
+                  <span>Walk the property and understand what needs attention.</span>
+                </div>
+                <div class="step">
+                  <b>02</b>
+                  <span>Clean, trim, refresh, and bring the yard back into shape.</span>
+                </div>
+                <div class="step">
+                  <b>03</b>
+                  <span>Keep it maintained so it stays sharp through the season.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn green" href="tel:+16789562232">Call for Service</a>
+              <a class="btn ghost" href="#reviews">Read Reviews</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Real Local Feedback</div>
+            <h2>Reliable, responsive, and fairly priced.</h2>
+          </div>
+          <p class="lead">
+            The reviews highlight what matters most in lawn care: professional service,
+            responsiveness, fair pricing, and work that makes the property look better.
+          </p>
+        </div>
+
+        <div class="review-wall">
+          <article class="review-card featured reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Ortiz is wonderful!! He does great work, is responsive, and on time... pressure wash my house and clean my gutters.”</p>
+            <b>Becca Maloney</b>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Brilliant professional service, run by amazing people.”</p>
+            <b>Review Highlight</b>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Excellent job, affordable price, and the best customer service.”</p>
+            <b>Review Highlight</b>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Request Service</div>
+            <h2>Ready for a cleaner, sharper yard?</h2>
+          </div>
+          <p class="lead">
+            Call Ortiz Lawn Care LLC for service in Cartersville and surrounding areas.
+          </p>
+        </div>
+
+        <div class="visit-shell">
+          <div class="call-card reveal">
+            <div>
+              <h2>Call the local lawn care crew.</h2>
+              <p>
+                Whether you need routine maintenance, mulch, pine straw, trimming, pressure washing,
+                gutter cleaning, or seasonal cleanup, call directly and get the conversation started.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn green" href="tel:+16789562232">Call (678) 956-2232</a>
+                <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=21+Riverside+Ct+SE+Cartersville+GA+30120" target="_blank" rel="noopener">Directions</a>
+              </div>
+            </div>
+
+            <div class="contact-grid">
+              <div class="contact-box">
+                <b>Phone</b>
+                <span>(678) 956-2232</span>
+              </div>
+              <div class="contact-box">
+                <b>Address</b>
+                <span>21 Riverside Ct SE<br>Cartersville, GA 30120</span>
+              </div>
+              <div class="contact-box">
+                <b>Category</b>
+                <span>Lawn care service</span>
+              </div>
+              <div class="contact-box">
+                <b>Google Rating</b>
+                <span>4.5 from 32 reviews</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hours-card reveal">
+            <h3>Hours & details</h3>
+            <div class="hour-row"><b>Monday</b><span>Opens 8 AM</span></div>
+            <div class="hour-row"><b>Tuesday</b><span>Call to confirm</span></div>
+            <div class="hour-row"><b>Wednesday</b><span>Call to confirm</span></div>
+            <div class="hour-row"><b>Thursday</b><span>Call to confirm</span></div>
+            <div class="hour-row"><b>Friday</b><span>Call to confirm</span></div>
+            <div class="hour-row"><b>Saturday</b><span>Call to confirm</span></div>
+            <div class="hour-row"><b>Sunday</b><span>Call to confirm</span></div>
+
+            <div class="map-abstract">
+              <div>
+                <b>Based in Cartersville</b>
+                <span style="display:block;color:rgba(243,239,226,.68);margin-top:6px;line-height:1.5">
+                  Serving residential and commercial outdoor spaces across the local area.
+                </span>
+              </div>
+            </div>
+
+            <p style="color:var(--dark-muted);line-height:1.65;margin:22px 0 0">
+              Replace the abstract artwork with professional photography of the Ortiz team, completed projects, and equipment for the final production site.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ortiz Lawn Care LLC</strong><br>
+        Lawn care and outdoor services in Cartersville, Georgia.
+      </div>
+      <div>© 2026 Ortiz Lawn Care LLC • Premium Website Mockup</div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="btn green" href="tel:+16789562232">Call</a>
+    <a class="btn gold" href="#visit">Service</a>
+  </div>
+
+  <script>
+    const glow = document.querySelector('.cursor-glow');
+    window.addEventListener('pointermove', (event) => {
+      glow.style.left = event.clientX + 'px';
+      glow.style.top = event.clientY + 'px';
+    });
+
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.13});
+
+    document.querySelectorAll('.reveal').forEach((el, index)=>{
+      el.style.transitionDelay = Math.min(index * 28, 240) + 'ms';
+      revealObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
